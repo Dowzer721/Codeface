@@ -1,0 +1,32 @@
+<h1>Recorded Temperatures</h1>
+
+<table border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Temperature (°C)</th>
+      <th>Recorded At</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @records.each do |record| %>
+      <tr>
+        <td><%= record.id %></td>
+        <td><%= record.temperature %></td>
+        <td><%= record.recorded_at.in_time_zone('London').strftime("%Y-%m-%d %H:%M:%S %Z") %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
+
+<a href="/"><p>Back to recording page</p></a>
+
+<%= link_to "Export to CSV", temperature_records_path(format: :csv), class: "btn btn-success" %>
+
+
+<%= button_to "Clear All Records", destroy_all_temperature_records_path,
+    method: :delete,
+    data: { confirm: "Are you sure you want to delete all temperature records?" },
+    class: "btn btn-danger" %>

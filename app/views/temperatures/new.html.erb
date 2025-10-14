@@ -1,0 +1,12 @@
+<h1>Fetch Current Temperature for Brighton</h1>
+
+<%= button_to "Fetch and Save Temperature", temperatures_path, method: :post, class: "btn btn-primary" %>
+
+<% if flash[:notice] %>
+  <p style="color: green;"><%= flash[:notice] %></p>
+<% elsif flash[:alert] %>
+  <p style="color: red;"><%= flash[:alert] %></p>
+<% end %>
+
+<br>
+<%= link_to "View All Records", temperature_records_path, class: "btn btn-secondary" %>
